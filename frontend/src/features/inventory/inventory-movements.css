@@ -1,0 +1,770 @@
+/* =====================================
+   NAVEGACIÓN DE INVENTARIO
+===================================== */
+
+.movement-view-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+
+  border-bottom: 1px solid var(--border-color);
+}
+
+.movement-view-tabs button {
+  flex: 0 1 180px;
+
+  min-height: 46px;
+  padding: 10px 14px;
+
+  color: var(--text-secondary);
+  background: var(--surface);
+
+  border: 1px solid var(--border-color);
+  border-bottom: 2px solid transparent;
+
+  cursor: pointer;
+
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.movement-view-tabs button[aria-pressed="true"] {
+  color: var(--brand-pink);
+
+  border-bottom-color: var(--brand-pink);
+
+  background: var(--surface-secondary);
+}
+
+.movement-view-tabs button i {
+  margin-right: 7px;
+}
+
+/* =====================================
+   ACCIONES DE INVENTARIO
+===================================== */
+
+.stock-control-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.stock-control-actions .inventory-primary-button {
+  min-height: 40px;
+  padding: 8px 12px;
+
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+/* =====================================
+   NOTIFICACIONES
+===================================== */
+
+.movement-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 14px;
+
+  color: #86efac;
+  background: #15261d;
+
+  border: 1px solid #326344;
+
+  overflow-wrap: anywhere;
+}
+
+.movement-notice button {
+  margin-left: auto;
+
+  color: inherit;
+  background: transparent;
+
+  border: 0;
+
+  cursor: pointer;
+
+  padding: 8px;
+}
+
+/* =====================================
+   DIÁLOGO DE MOVIMIENTOS
+===================================== */
+
+.gm-movement-mask.p-dialog-mask {
+  background: rgba(0, 0, 0, .72);
+
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.gm-movement-dialog.p-dialog {
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--brand-pink);
+
+  max-height: calc(100dvh - 24px);
+
+  overflow: hidden;
+}
+
+.gm-movement-dialog .p-dialog-header,
+.gm-movement-dialog .p-dialog-content {
+  background: var(--surface);
+  color: var(--brand-white);
+}
+
+.gm-movement-dialog .p-dialog-header {
+  padding: 18px 20px;
+}
+
+.gm-movement-dialog .p-dialog-title {
+  font-size: 18px;
+}
+
+.gm-movement-dialog .p-dialog-content {
+  padding: 0 20px 20px;
+}
+
+/* =====================================
+   PRODUCTO SELECCIONADO
+===================================== */
+
+.movement-product {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  padding: 12px;
+  margin-bottom: 16px;
+
+  border: 1px solid var(--border-color);
+
+  background: var(--background);
+
+  overflow-wrap: anywhere;
+}
+
+.movement-product span,
+.movement-form small,
+.movement-preview span,
+.movement-summary small {
+  color: var(--text-secondary);
+
+  font-size: 12px;
+}
+
+/* =====================================
+   FORMULARIO
+===================================== */
+
+.movement-form {
+  display: grid;
+  gap: 14px;
+}
+
+.movement-form > p {
+  margin: 0;
+
+  line-height: 1.5;
+
+  color: var(--text-secondary);
+}
+
+.movement-form .p-inputnumber {
+  width: 100%;
+  min-width: 0;
+}
+
+.movement-form textarea {
+  resize: vertical;
+}
+
+/* =====================================
+   VISTA PREVIA EXISTENCIAS
+===================================== */
+
+.movement-preview,
+.movement-history-values {
+  display: grid;
+
+  grid-template-columns: 1fr auto 1fr;
+
+  align-items: center;
+
+  text-align: center;
+
+  gap: 12px;
+
+  padding: 14px;
+
+  background: var(--background);
+
+  border: 1px solid var(--border-color);
+}
+
+.movement-preview > div,
+.movement-history-values > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.movement-preview strong {
+  font-size: 24px;
+}
+
+.movement-preview > div:last-child strong {
+  color: var(--brand-sky);
+}
+
+/* =====================================
+   CONFIRMACIÓN DE MOVIMIENTO
+===================================== */
+
+.movement-summary {
+  background: var(--background);
+
+  border: 1px solid var(--border-color);
+
+  padding: 15px;
+
+  display: grid;
+  gap: 8px;
+
+  overflow-wrap: anywhere;
+}
+
+.movement-summary > strong {
+  font-size: 24px;
+
+  color: var(--brand-sky);
+}
+
+.movement-summary p {
+  margin: 0;
+
+  white-space: pre-wrap;
+}
+
+.movement-actions {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+}
+
+.movement-actions button {
+  cursor: pointer;
+}
+
+/* =====================================
+   ERRORES
+===================================== */
+
+.movement-form .movement-error {
+  margin: 0;
+  padding: 10px;
+
+  border: 1px solid #7f1d1d;
+
+  color: #fca5a5;
+  background: #351818;
+
+  font-size: 13px;
+}
+
+/* =====================================
+   HISTORIAL DE MOVIMIENTOS
+===================================== */
+
+.movement-history-list {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(min(100%, 300px), 1fr)
+    );
+
+  gap: 12px;
+
+  margin-top: 12px;
+}
+
+.movement-history-card {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  min-width: 0;
+
+  padding: 15px;
+
+  border: 1px solid var(--border-color);
+
+  background: var(--background);
+
+  overflow-wrap: anywhere;
+}
+
+.movement-history-top {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.movement-history-top time,
+.movement-history-product span,
+.movement-history-values span,
+.movement-history-reason small {
+  color: var(--text-secondary);
+
+  font-size: 12px;
+}
+
+.movement-history-product {
+  display: grid;
+
+  gap: 5px;
+}
+
+/* =====================================
+   CANTIDAD DE MOVIMIENTOS
+===================================== */
+
+.movement-history-values {
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  background: var(--surface);
+
+  padding: 10px 5px;
+}
+
+.movement-history-values strong {
+  font-size: 19px;
+}
+
+.movement-positive {
+  color: #4ade80;
+}
+
+.movement-negative {
+  color: #f87171;
+}
+
+/* =====================================
+   MOTIVOS Y OBSERVACIONES
+===================================== */
+
+.movement-history-reason {
+  font-size: 13px;
+}
+
+.movement-history-reason p {
+  margin: 5px 0;
+
+  line-height: 1.5;
+}
+
+.movement-history-reason small {
+  white-space: pre-wrap;
+}
+
+/* =====================================
+   PAGINACIÓN
+===================================== */
+
+.movement-pagination {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  justify-content: center;
+  align-items: center;
+
+  margin-top: 16px;
+
+  font-size: 13px;
+
+  color: var(--text-secondary);
+}
+
+.movement-pagination button {
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.movement-pagination button:disabled {
+  opacity: .45;
+
+  cursor: default;
+}
+
+/* =====================================
+   ACCESIBILIDAD
+===================================== */
+
+.movement-view-tabs button:focus-visible,
+.stock-control-actions button:focus-visible,
+.movement-actions button:focus-visible,
+.movement-pagination button:focus-visible {
+  outline: 2px solid var(--brand-sky);
+
+  outline-offset: 2px;
+}
+
+/* =====================================
+   DISEÑO RESPONSIVO
+===================================== */
+
+@media (max-width: 1360px) {
+
+  .gm-admin .stock-control-actions {
+    grid-column: 1 / -1;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stock-control-actions .inventory-primary-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .movement-view-tabs button {
+    flex: 1 1 100px;
+  }
+
+  .gm-admin .stock-control-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .movement-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .gm-movement-dialog .p-dialog-header {
+    padding: 16px 14px;
+  }
+
+  .gm-movement-dialog .p-dialog-content {
+    padding: 0 14px 14px;
+  }
+
+  .gm-movement-dialog .p-inputtext {
+    font-size: 16px;
+  }
+
+  .movement-history-card {
+    padding: 12px;
+  }
+}
+
+/* =====================================
+   HISTORIAL INDIVIDUAL POR PRODUCTO
+===================================== */
+
+.movement-history-scope {
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 12px;
+
+  min-width: 0;
+
+  padding: 14px;
+
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--brand-pink);
+
+  background: var(--surface);
+}
+
+.movement-history-scope > div {
+  flex: 1 1 200px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.movement-history-scope span,
+.movement-history-scope small {
+  color: var(--text-secondary);
+
+  font-size: 12px;
+}
+
+.movement-history-scope button,
+.stock-control-actions button.stock-control-link {
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.movement-history-scope button:focus-visible {
+  outline: 2px solid var(--brand-sky);
+
+  outline-offset: 2px;
+}
+
+/* =====================================
+   RESPONSIVO
+===================================== */
+
+@media (max-width: 1360px) {
+
+  .gm-admin .stock-control-actions
+  .inventory-primary-button {
+
+    grid-column: 1 / -1;
+
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .movement-history-scope > div {
+
+    flex-basis: 100%;
+
+  }
+
+  .movement-history-scope button {
+
+    width: 100%;
+
+  }
+
+}
+
+/* =====================================
+   EDICIÓN SIMPLIFICADA DE EXISTENCIAS
+===================================== */
+
+.edit-stock-current {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 6px;
+  padding: 20px;
+
+  background: #101010;
+  border: 1px solid var(--border-color);
+
+  text-align: center;
+}
+
+.edit-stock-current span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.edit-stock-current strong {
+  color: var(--brand-yellow);
+
+  font-family: var(--font-heading);
+  font-size: 38px;
+  line-height: 1.2;
+}
+
+.edit-stock-current small {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* =====================================
+   CAMPO DE EXISTENCIAS
+===================================== */
+
+.gm-movement-dialog .p-inputnumber {
+  width: 100%;
+  min-width: 0;
+}
+
+.gm-movement-dialog .p-inputnumber-input {
+  width: 100%;
+  min-width: 0;
+
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.gm-movement-dialog .p-inputnumber-button {
+  background: #222222;
+  color: var(--brand-white);
+
+  border-color: var(--border-color);
+}
+
+.gm-movement-dialog .p-inputnumber-button:hover {
+  background: var(--brand-pink);
+  color: #ffffff;
+
+  border-color: var(--brand-pink);
+}
+
+/* =====================================
+   DIFERENCIA DE EXISTENCIAS
+===================================== */
+
+.edit-stock-difference {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+  padding: 14px;
+
+  background: #101010;
+  border: 1px solid var(--border-color);
+}
+
+.edit-stock-difference span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.edit-stock-difference strong {
+  font-size: 16px;
+}
+
+/* =====================================
+   CONFIRMACIÓN
+===================================== */
+
+.edit-stock-confirm-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 64px;
+  height: 64px;
+
+  margin: 0 auto;
+
+  background: rgba(239, 180, 23, 0.1);
+
+  border: 1px solid rgba(239, 180, 23, 0.4);
+  border-radius: 50%;
+
+  color: var(--brand-yellow);
+}
+
+.edit-stock-confirm-icon i {
+  font-size: 28px;
+}
+
+.movement-form .edit-stock-confirm-text {
+  color: var(--brand-white);
+
+  text-align: center;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* =====================================
+   BOTONES
+===================================== */
+
+.movement-actions .inventory-primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+  min-height: 46px;
+
+  text-align: center;
+}
+
+.movement-actions .inventory-primary-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.movement-actions .stock-control-link {
+  min-height: 46px;
+
+  background: transparent;
+
+  text-align: center;
+}
+
+/* =====================================
+   ACCIONES DE INVENTARIO
+===================================== */
+
+.gm-admin .stock-control-actions
+.inventory-primary-button {
+  grid-column: auto;
+}
+
+/* =====================================
+   RESPONSIVO
+===================================== */
+
+@media (max-width: 600px) {
+
+  .edit-stock-current {
+    padding: 16px;
+  }
+
+  .edit-stock-current strong {
+    font-size: 32px;
+  }
+
+  .edit-stock-difference {
+    padding: 12px;
+  }
+
+  .movement-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .movement-actions button {
+    width: 100%;
+  }
+
+  .gm-movement-dialog .p-inputnumber-input {
+    font-size: 18px;
+  }
+
+}

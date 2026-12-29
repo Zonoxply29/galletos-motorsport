@@ -1,6 +1,11 @@
-import { Routes, Route } from 'react-router';
+import {
+  Route,
+  createBrowserRouter,
+  createRoutesFromElements,
+  RouterProvider,
+} from 'react-router';
 
-// Control de transiciones y scroll
+// Control de transiciones
 import RouteEffects from './RouteEffects';
 
 // Layouts
@@ -13,15 +18,22 @@ import CatalogPage from '../../features/catalog/CatalogPage';
 
 // Vistas administrativas
 import DashboardPage from '../../features/dashboard/DashboardPage';
+import ProductsPage from '../../features/products/ProductsPage';
 import InventoryPage from '../../features/inventory/InventoryPage';
 import ProductFormPage from '../../features/products/ProductFormPage';
 
 // Componentes comunes
 import PlaceholderPage from '../../components/common/PlaceholderPage';
 
-export default function AppRouter() {
-  return (
-    <Routes>
+/* =====================================
+   CONFIGURACIÓN DEL ROUTER
+===================================== */
+
+const router = createBrowserRouter(
+
+  createRoutesFromElements(
+
+    <>
 
       {/* =====================================
           RUTAS PÚBLICAS
@@ -36,7 +48,10 @@ export default function AppRouter() {
         }
       >
 
-        <Route index element={<HomePage />} />
+        <Route
+          index
+          element={<HomePage />}
+        />
 
         <Route
           path="catalogo"
@@ -103,54 +118,47 @@ export default function AppRouter() {
           RUTAS ADMINISTRATIVAS
       ===================================== */}
 
-      <Route path="/admin" element={<AdminLayout />}>
+      <Route
+        path="/admin"
+        element={<AdminLayout />}
+      >
 
-        {/* Dashboard */}
+        {/* DASHBOARD */}
 
         <Route
           index
           element={<DashboardPage />}
         />
 
-        {/* Gestión de productos */}
+        {/* ADMINISTRACIÓN DE PRODUCTOS */}
 
         <Route
           path="productos"
-          element={
-            <InventoryPage
-              key="productos"
-              mode="products"
-            />
-          }
+          element={<ProductsPage />}
         />
 
-        {/* Registro de productos */}
+        {/* REGISTRAR PRODUCTO */}
 
         <Route
           path="productos/nuevo"
           element={<ProductFormPage />}
         />
 
-        {/* Edición de productos */}
+        {/* EDITAR PRODUCTO */}
 
         <Route
           path="productos/:id/editar"
           element={<ProductFormPage />}
         />
 
-        {/* Control de inventario */}
+        {/* CONTROL DE INVENTARIO */}
 
         <Route
           path="inventario"
-          element={
-            <InventoryPage
-              key="inventario"
-              mode="inventory"
-            />
-          }
+          element={<InventoryPage />}
         />
 
-        {/* Categorías */}
+        {/* CATEGORÍAS */}
 
         <Route
           path="categorias"
@@ -162,7 +170,7 @@ export default function AppRouter() {
           }
         />
 
-        {/* Promociones */}
+        {/* PROMOCIONES */}
 
         <Route
           path="promociones"
@@ -174,7 +182,7 @@ export default function AppRouter() {
           }
         />
 
-        {/* Configuración */}
+        {/* CONFIGURACIÓN */}
 
         <Route
           path="configuracion"
@@ -186,7 +194,7 @@ export default function AppRouter() {
           }
         />
 
-        {/* Vista administrativa no encontrada */}
+        {/* RUTA ADMINISTRATIVA NO ENCONTRADA */}
 
         <Route
           path="*"
@@ -200,6 +208,20 @@ export default function AppRouter() {
 
       </Route>
 
-    </Routes>
+    </>
+
+  )
+
+);
+
+/* =====================================
+   ROUTER PRINCIPAL
+===================================== */
+
+export default function AppRouter() {
+
+  return (
+    <RouterProvider router={router} />
   );
+
 }
