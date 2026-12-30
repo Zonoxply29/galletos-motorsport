@@ -1,0 +1,356 @@
+/* =====================================
+   INDICADORES DE INVENTARIO
+===================================== */
+
+.stock-control-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.stock-control-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+
+  min-width: 0;
+  padding: 20px;
+
+  border: 1px solid var(--border-color);
+
+  border-top: 3px solid
+    var(--metric-color, var(--brand-sky));
+
+  background: var(--surface);
+  color: var(--brand-white);
+
+  text-align: left;
+  cursor: pointer;
+}
+
+.stock-control-metric--all {
+  --metric-color: var(--brand-sky);
+}
+
+.stock-control-metric--available {
+  --metric-color: #4ade80;
+}
+
+.stock-control-metric--low {
+  --metric-color: var(--brand-yellow);
+}
+
+.stock-control-metric--out {
+  --metric-color: #f87171;
+}
+
+.stock-control-metric i {
+  color: var(--metric-color);
+  font-size: 22px;
+}
+
+.stock-control-metric span,
+.stock-control-heading p,
+.stock-control-quantity span,
+.stock-control-quantity small {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.stock-control-metric strong {
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1;
+}
+
+.stock-control-metric:hover,
+.stock-control-metric.is-selected {
+  border-color: var(--metric-color);
+  background: var(--surface-secondary);
+}
+
+.stock-control-metric.is-selected {
+  box-shadow:
+    inset 0 0 0 1px var(--metric-color);
+}
+
+/* =====================================
+   PANEL DE EXISTENCIAS
+===================================== */
+
+.stock-control-panel {
+  min-width: 0;
+  padding: 22px;
+
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+}
+
+.stock-control-heading h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.stock-control-heading p {
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+/* =====================================
+   FILTROS
+===================================== */
+
+.stock-control-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+
+  min-width: 0;
+
+  gap: 14px;
+  margin-bottom: 15px;
+}
+
+/* =====================================
+   LISTADO
+===================================== */
+
+.stock-control-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.stock-control-item {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(80px, 0.7fr)
+    minmax(92px, 0.8fr)
+    auto;
+
+  align-items: center;
+  gap: 16px;
+
+  padding: 15px;
+
+  background: var(--background);
+
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--stock-color);
+}
+
+.stock-control-item--success {
+  --stock-color: #4ade80;
+}
+
+.stock-control-item--warning {
+  --stock-color: var(--brand-yellow);
+}
+
+.stock-control-item--danger {
+  --stock-color: #f87171;
+}
+
+/* =====================================
+   INFORMACIÓN DEL PRODUCTO
+===================================== */
+
+.stock-control-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.stock-control-photo {
+  display: grid;
+  place-items: center;
+
+  width: 64px;
+  height: 64px;
+
+  flex-shrink: 0;
+
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+}
+
+.stock-control-photo img {
+  width: 100%;
+  height: 100%;
+
+  padding: 5px;
+
+  object-fit: contain;
+}
+
+.stock-control-product-info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.stock-control-product-info strong {
+  font-size: 14px;
+}
+
+.stock-control-product-info span {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+/* =====================================
+   CANTIDAD DE EXISTENCIAS
+===================================== */
+
+.stock-control-quantity {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.stock-control-quantity strong {
+  font-size: 26px;
+  color: var(--stock-color);
+  line-height: 1;
+}
+
+.stock-control-item .p-tag {
+  justify-self: start;
+  font-size: 12px;
+}
+
+/* =====================================
+   CONSULTAR FICHA
+===================================== */
+
+.stock-control-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+
+  min-height: 40px;
+  padding: 8px 10px;
+
+  border: 1px solid var(--border-color);
+
+  color: var(--text-secondary);
+
+  text-align: center;
+  font-size: 12px;
+}
+
+.stock-control-link:hover {
+  border-color: var(--brand-pink);
+  color: var(--brand-pink);
+}
+
+/* =====================================
+   RESULTADOS VACÍOS
+===================================== */
+
+.stock-control-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  padding: 40px 15px;
+
+  border: 1px dashed var(--border-color);
+
+  color: var(--text-secondary);
+
+  text-align: center;
+}
+
+.stock-control-empty button {
+  background: transparent;
+  border: 0;
+
+  color: var(--brand-pink);
+
+  cursor: pointer;
+}
+
+/* =====================================
+   ACCESIBILIDAD
+===================================== */
+
+.stock-control-metric:focus-visible,
+.stock-control-link:focus-visible,
+.stock-control-empty button:focus-visible {
+  outline: 2px solid var(--brand-sky);
+  outline-offset: 2px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1050px) {
+
+  .stock-control-metrics {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .stock-control-item {
+    grid-template-columns:
+      minmax(0, 1fr) auto;
+  }
+
+  .stock-control-item .p-tag {
+    grid-column: 1;
+  }
+
+  .stock-control-link {
+    justify-self: end;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .stock-control-panel {
+    padding: 14px;
+  }
+
+  .stock-control-metric {
+    padding: 14px;
+  }
+
+  .stock-control-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .stock-control-item {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .stock-control-photo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .stock-control-quantity strong {
+    font-size: 23px;
+  }
+
+  .stock-control-link {
+    min-height: 44px;
+  }
+
+}

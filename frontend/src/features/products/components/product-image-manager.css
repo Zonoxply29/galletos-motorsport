@@ -1,0 +1,347 @@
+/* =====================================
+   GESTOR DE FOTOGRAFÍAS
+===================================== */
+
+.product-image-manager {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* =====================================
+   ZONA DE CARGA
+===================================== */
+
+.product-image-dropzone {
+  display: flex;
+  min-height: 210px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 24px 16px;
+
+  border: 1px dashed var(--border-color);
+  background: var(--background);
+
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.product-image-dropzone.is-dragging {
+  border-color: var(--brand-pink);
+  background: rgba(255, 0, 115, 0.08);
+}
+
+.product-image-dropzone > i {
+  color: var(--brand-pink);
+  font-size: 32px;
+}
+
+.product-image-dropzone strong {
+  color: var(--brand-white);
+  font-size: 15px;
+}
+
+.product-image-dropzone span,
+.product-image-dropzone small,
+.product-image-hint {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =====================================
+   BOTÓN DE CARGA
+===================================== */
+
+.product-image-upload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 42px;
+  padding: 10px 16px;
+
+  border: 1px solid var(--brand-pink);
+
+  background: rgba(255, 0, 115, 0.09);
+  color: var(--brand-white);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.product-image-upload:not(:disabled):hover {
+  background: var(--brand-pink);
+  color: var(--brand-black);
+}
+
+/* =====================================
+   MENSAJES
+===================================== */
+
+.product-image-message {
+  margin: 0;
+  padding: 12px;
+
+  border-left: 3px solid #ef4444;
+
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.product-image-hint {
+  margin: 0;
+}
+
+/* =====================================
+   GALERÍA
+===================================== */
+
+.product-image-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(min(100%, 235px), 1fr)
+    );
+
+  gap: 12px;
+}
+
+.product-image-item {
+  min-width: 0;
+
+  border: 1px solid var(--border-color);
+  background: var(--background);
+}
+
+.product-image-item.is-primary {
+  border-color: var(--brand-pink);
+}
+
+/* =====================================
+   PREVISUALIZACIÓN
+===================================== */
+
+.product-image-preview {
+  position: relative;
+
+  aspect-ratio: 4 / 3;
+
+  padding: 10px;
+
+  background: var(--surface-secondary);
+}
+
+.product-image-preview img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+/* =====================================
+   ETIQUETA PRINCIPAL
+===================================== */
+
+.product-image-badge {
+  position: absolute;
+
+  top: 8px;
+  left: 8px;
+
+  padding: 5px 8px;
+
+  background: var(--brand-pink);
+  color: var(--brand-black);
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* =====================================
+   CONTROLES DE FOTOGRAFÍAS
+===================================== */
+
+.product-image-controls {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+  padding: 14px;
+}
+
+.product-image-position {
+  color: var(--brand-white);
+  font-size: 14px;
+}
+
+/* =====================================
+   ACCIONES
+===================================== */
+
+.product-image-primary-status,
+.product-image-primary-action,
+.product-image-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 9px 12px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  text-align: center;
+}
+
+/* FOTOGRAFÍA PRINCIPAL ACTUAL */
+
+.product-image-primary-status {
+  background: rgba(255, 0, 115, 0.1);
+
+  color: var(--brand-cream);
+
+  border: 1px solid var(--brand-pink);
+}
+
+.product-image-primary-status i {
+  color: var(--brand-pink);
+}
+
+/* USAR COMO PRINCIPAL */
+
+.product-image-primary-action {
+  border: 1px solid var(--brand-pink);
+
+  background: transparent;
+  color: var(--brand-white);
+
+  cursor: pointer;
+}
+
+.product-image-primary-action:not(:disabled):hover {
+  background: var(--brand-pink);
+  color: var(--brand-black);
+}
+
+/* =====================================
+   SELECTOR DE POSICIÓN
+===================================== */
+
+.product-image-order {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  color: var(--text-secondary);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.product-image-order select {
+  width: 100%;
+  min-height: 44px;
+
+  padding: 9px 12px;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+
+  color: var(--brand-white);
+}
+
+/* =====================================
+   ELIMINAR FOTOGRAFÍA
+===================================== */
+
+.product-image-remove {
+  border: 1px solid var(--border-color);
+
+  background: transparent;
+  color: #fca5a5;
+
+  cursor: pointer;
+}
+
+.product-image-remove:not(:disabled):hover {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: #ef4444;
+}
+
+/* =====================================
+   ESTADOS DE LOS CONTROLES
+===================================== */
+
+.product-image-manager button:disabled,
+.product-image-manager select:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+.product-image-manager button:focus-visible,
+.product-image-manager select:focus-visible {
+  outline: 2px solid var(--brand-sky);
+  outline-offset: 2px;
+}
+
+/* =====================================
+   FOTOGRAFÍAS DUPLICADAS
+===================================== */
+
+.product-image-duplicates {
+  margin: 0;
+
+  padding-left: 20px;
+
+  color: var(--text-secondary);
+
+  font-size: 13px;
+
+  overflow-wrap: anywhere;
+
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.product-image-dialog-ok {
+  min-height: 44px;
+
+  padding: 12px;
+
+  font-weight: 700;
+
+  border-radius: 4px;
+
+  cursor: pointer;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 480px) {
+
+  .product-image-grid {
+    grid-template-columns: 1fr;
+  }
+
+}

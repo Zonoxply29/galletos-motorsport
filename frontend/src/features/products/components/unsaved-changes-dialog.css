@@ -1,0 +1,167 @@
+/* =====================================
+   FONDO OSCURO Y DESENFOCADO
+===================================== */
+
+.gm-unsaved-mask.p-dialog-mask {
+  background: rgba(0, 0, 0, 0.72);
+
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* =====================================
+   DIÁLOGO
+===================================== */
+
+.gm-unsaved-dialog.p-dialog {
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--brand-pink);
+
+  border-radius: 8px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 18px 70px rgba(0, 0, 0, 0.65);
+}
+
+/* =====================================
+   ENCABEZADO
+===================================== */
+
+.gm-unsaved-dialog .p-dialog-header,
+.gm-unsaved-dialog .p-dialog-content {
+  background: var(--surface);
+
+  color: var(--brand-white);
+}
+
+.gm-unsaved-dialog .p-dialog-header {
+  padding: 24px 24px 12px;
+}
+
+.gm-unsaved-dialog .p-dialog-title {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.gm-unsaved-dialog .p-dialog-content {
+  padding: 0 24px 24px;
+}
+
+/* =====================================
+   CONTENIDO
+===================================== */
+
+.gm-unsaved-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+/* ICONO DE ADVERTENCIA */
+
+.gm-unsaved-icon {
+  display: grid;
+
+  width: 48px;
+  height: 48px;
+
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: rgba(239, 180, 23, 0.12);
+
+  color: var(--brand-yellow);
+
+  font-size: 22px;
+}
+
+.gm-unsaved-content p {
+  margin: 0;
+
+  color: var(--text-secondary);
+
+  line-height: 1.65;
+
+  font-size: 14px;
+}
+
+/* =====================================
+   BOTONES
+===================================== */
+
+.gm-unsaved-actions {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+}
+
+.gm-unsaved-actions button {
+  min-height: 48px;
+
+  padding: 12px;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  border-radius: 4px;
+
+  cursor: pointer;
+}
+
+/* CONTINUAR */
+
+.gm-unsaved-continue {
+  background: var(--brand-pink);
+
+  color: var(--brand-black);
+
+  border: 1px solid var(--brand-pink);
+}
+
+/* DESCARTAR O ELIMINAR */
+
+.gm-unsaved-discard {
+  background: transparent;
+
+  color: var(--brand-white);
+
+  border: 1px solid var(--border-color);
+}
+
+/* =====================================
+   HOVER Y FOCUS
+===================================== */
+
+.gm-unsaved-continue:hover {
+  filter: brightness(1.12);
+}
+
+.gm-unsaved-discard:hover {
+  border-color: #ef4444;
+
+  color: #fca5a5;
+}
+
+.gm-unsaved-actions button:focus-visible {
+  outline: 2px solid var(--brand-sky);
+
+  outline-offset: 3px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 420px) {
+
+  .gm-unsaved-actions {
+    grid-template-columns: 1fr;
+  }
+
+}

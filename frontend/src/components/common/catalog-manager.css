@@ -1,0 +1,777 @@
+/* =====================================
+   FONDO DEL DIÁLOGO
+===================================== */
+
+.gm-catalog-manager-mask {
+  background: rgba(0, 0, 0, 0.75);
+
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+/* =====================================
+   DIÁLOGO PRINCIPAL
+===================================== */
+
+.gm-catalog-manager.p-dialog {
+  overflow: hidden;
+
+  max-height: 90dvh;
+
+  background: #181818;
+
+  border: 1px solid #333333;
+  border-radius: 8px;
+
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.65);
+
+  font-family: Arial, sans-serif;
+}
+
+.gm-catalog-manager .p-dialog-header {
+  padding: 22px;
+
+  background: #181818;
+
+  border-bottom: 2px solid #ff0073;
+
+  color: #ffffff;
+}
+
+.gm-catalog-manager .p-dialog-title {
+  font-family: 'Arial Black', Arial, sans-serif;
+
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.gm-catalog-manager .p-dialog-header-icon {
+  color: #bdbdbd;
+}
+
+.gm-catalog-manager .p-dialog-header-icon:hover {
+  background: #292929;
+  color: #ff0073;
+}
+
+.gm-catalog-manager .p-dialog-content {
+  padding: 22px;
+
+  background: #181818;
+  color: #ffffff;
+
+  overflow-y: auto;
+}
+
+/* =====================================
+   DESCRIPCIÓN
+===================================== */
+
+.catalog-manager-description {
+  margin: 0 0 20px;
+
+  color: #bdbdbd;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =====================================
+   FORMULARIO
+===================================== */
+
+.catalog-manager-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  padding: 18px;
+
+  background: #101010;
+
+  border: 1px solid #333333;
+  border-radius: 6px;
+}
+
+.catalog-manager-form h3,
+.catalog-manager-list-heading h3 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.catalog-manager-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.catalog-manager-field label {
+  color: #eae4d9;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.catalog-manager-field small {
+  color: #bdbdbd;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =====================================
+   INPUTS
+===================================== */
+
+.gm-catalog-manager .p-inputtext,
+.gm-catalog-manager .p-dropdown {
+  width: 100%;
+  min-width: 0;
+
+  min-height: 44px;
+
+  background: #222222;
+
+  border: 1px solid #383838;
+  border-radius: 4px;
+
+  color: #ffffff;
+
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+.gm-catalog-manager .p-inputtext::placeholder {
+  color: #858585;
+}
+
+.gm-catalog-manager .p-inputtext:enabled:hover,
+.gm-catalog-manager .p-dropdown:not(.p-disabled):hover {
+  border-color: #ff0073;
+}
+
+.gm-catalog-manager .p-inputtext:enabled:focus,
+.gm-catalog-manager .p-dropdown.p-focus {
+  border-color: #ff0073;
+
+  box-shadow: 0 0 0 2px rgba(255, 0, 115, 0.12);
+}
+
+.gm-catalog-manager .p-dropdown-label {
+  background: transparent;
+  color: #ffffff;
+
+  border: 0;
+}
+
+.gm-catalog-manager .p-dropdown-label.p-placeholder {
+  color: #858585;
+}
+
+.gm-catalog-manager .p-dropdown-trigger {
+  color: #bdbdbd;
+}
+
+/* =====================================
+   BOTONES
+===================================== */
+
+.catalog-manager-form-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.catalog-manager-primary,
+.catalog-manager-secondary,
+.catalog-manager-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 42px;
+
+  padding: 10px 16px;
+
+  border-radius: 4px;
+
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.catalog-manager-primary {
+  background: #ff0073;
+
+  border: 1px solid #ff0073;
+
+  color: #ffffff;
+}
+
+.catalog-manager-primary:hover:not(:disabled) {
+  background: #d90062;
+
+  border-color: #d90062;
+}
+
+.catalog-manager-secondary {
+  background: transparent;
+
+  border: 1px solid #444444;
+
+  color: #ffffff;
+}
+
+.catalog-manager-secondary:hover {
+  background: #292929;
+
+  border-color: #ff0073;
+}
+
+.catalog-manager-danger {
+  background: #b91c1c;
+
+  border: 1px solid #b91c1c;
+
+  color: #ffffff;
+}
+
+.catalog-manager-danger:hover {
+  background: #991b1b;
+}
+
+.catalog-manager-primary:disabled {
+  opacity: 0.45;
+
+  cursor: not-allowed;
+}
+
+.gm-catalog-manager button:focus-visible {
+  outline: 2px solid #ff0073;
+  outline-offset: 3px;
+}
+
+/* =====================================
+   LISTADO
+===================================== */
+
+.catalog-manager-list-section {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+
+  margin-top: 24px;
+}
+
+.catalog-manager-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.catalog-manager-list-heading span {
+  color: #bdbdbd;
+
+  font-size: 12px;
+}
+
+/* =====================================
+   BUSCADOR
+===================================== */
+
+.catalog-manager-search {
+  position: relative;
+}
+
+.catalog-manager-search > i {
+  position: absolute;
+
+  top: 50%;
+  left: 14px;
+
+  transform: translateY(-50%);
+
+  color: #bdbdbd;
+
+  pointer-events: none;
+}
+
+.catalog-manager-search .p-inputtext {
+  padding-left: 40px;
+}
+
+/* =====================================
+   CONTENEDOR DE REGISTROS
+===================================== */
+
+.catalog-manager-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  max-height: 300px;
+
+  padding-right: 4px;
+
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: #444444 #181818;
+}
+
+.catalog-manager-item {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 12px;
+
+  background: #222222;
+
+  border: 1px solid #333333;
+  border-radius: 4px;
+
+  transition: border-color 0.2s ease;
+}
+
+.catalog-manager-item:hover,
+.catalog-manager-item.is-editing {
+  border-color: #ff0073;
+}
+
+/* =====================================
+   ICONO DEL REGISTRO
+===================================== */
+
+.catalog-manager-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  background: rgba(255, 0, 115, 0.08);
+
+  border: 1px solid rgba(255, 0, 115, 0.25);
+  border-radius: 4px;
+
+  color: #ff0073;
+}
+
+.catalog-manager-item-icon i {
+  font-size: 18px;
+}
+
+/* =====================================
+   INFORMACIÓN DEL REGISTRO
+===================================== */
+
+.catalog-manager-item-info {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  min-width: 0;
+
+  gap: 5px;
+}
+
+.catalog-manager-item-info strong {
+  color: #ffffff;
+
+  font-size: 14px;
+
+  overflow-wrap: anywhere;
+}
+
+.catalog-manager-item-info small {
+  color: #bdbdbd;
+
+  font-size: 12px;
+}
+
+.catalog-manager-protected {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 5px;
+
+  color: #efb417;
+
+  font-size: 11px;
+}
+
+.catalog-manager-protected i {
+  font-size: 10px;
+}
+
+/* =====================================
+   ACCIONES DEL REGISTRO
+===================================== */
+
+.catalog-manager-item-actions {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 6px;
+}
+
+.catalog-manager-edit,
+.catalog-manager-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  background: #181818;
+
+  border: 1px solid #383838;
+  border-radius: 4px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.catalog-manager-edit {
+  color: #52a0cc;
+}
+
+.catalog-manager-edit:hover:not(:disabled) {
+  background: rgba(82, 160, 204, 0.12);
+
+  border-color: #52a0cc;
+}
+
+.catalog-manager-delete {
+  color: #ff6464;
+}
+
+.catalog-manager-delete:hover:not(:disabled) {
+  background: rgba(255, 100, 100, 0.12);
+
+  border-color: #ff6464;
+}
+
+.catalog-manager-edit:disabled,
+.catalog-manager-delete:disabled {
+  opacity: 0.3;
+
+  cursor: not-allowed;
+}
+
+/* =====================================
+   NOTIFICACIONES
+===================================== */
+
+.catalog-manager-notice,
+.catalog-manager-error {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 16px;
+  padding: 12px;
+
+  border-radius: 4px;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.catalog-manager-notice {
+  background: rgba(34, 197, 94, 0.08);
+
+  border: 1px solid rgba(34, 197, 94, 0.3);
+
+  color: #4ade80;
+}
+
+.catalog-manager-error {
+  background: rgba(255, 100, 100, 0.08);
+
+  border: 1px solid rgba(255, 100, 100, 0.3);
+
+  color: #ff8585;
+}
+
+.catalog-manager-notice span,
+.catalog-manager-error span {
+  flex: 1;
+}
+
+.catalog-manager-notice button {
+  padding: 4px;
+
+  background: transparent;
+
+  border: 0;
+
+  color: inherit;
+
+  cursor: pointer;
+}
+
+/* =====================================
+   CONFIRMACIÓN DE ELIMINACIÓN
+===================================== */
+
+.catalog-manager-confirm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 22px;
+
+  background: rgba(185, 28, 28, 0.08);
+
+  border: 1px solid rgba(255, 100, 100, 0.35);
+  border-radius: 6px;
+
+  text-align: center;
+}
+
+.catalog-manager-confirm > i {
+  color: #ff6464;
+
+  font-size: 32px;
+}
+
+.catalog-manager-confirm h3,
+.catalog-manager-confirm p {
+  margin: 0;
+
+  color: #ffffff;
+}
+
+.catalog-manager-confirm p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.catalog-manager-confirm small {
+  color: #bdbdbd;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.catalog-manager-confirm .catalog-manager-form-actions {
+  width: 100%;
+
+  justify-content: center;
+
+  margin-top: 8px;
+}
+
+/* =====================================
+   LISTADO VACÍO
+===================================== */
+
+.catalog-manager-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 28px 12px;
+
+  background: #101010;
+
+  border: 1px dashed #444444;
+
+  text-align: center;
+}
+
+.catalog-manager-empty > i {
+  color: #ff0073;
+
+  font-size: 26px;
+}
+
+.catalog-manager-empty strong {
+  color: #ffffff;
+
+  font-size: 14px;
+}
+
+.catalog-manager-empty small {
+  color: #bdbdbd;
+
+  font-size: 12px;
+}
+
+/* =====================================
+   PIE DEL DIÁLOGO
+===================================== */
+
+.catalog-manager-footer {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-top: 20px;
+  padding-top: 18px;
+
+  border-top: 1px solid #333333;
+}
+
+/* =====================================
+   SELECTOR Y BOTÓN DE ADMINISTRACIÓN
+===================================== */
+
+.catalog-selector-row {
+  display: flex;
+  align-items: stretch;
+
+  gap: 8px;
+
+  width: 100%;
+}
+
+.catalog-selector-row > .p-dropdown,
+.catalog-selector-row > .p-multiselect {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.catalog-selector-manage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 46px;
+  min-height: 44px;
+
+  background: #ff0073;
+
+  border: 1px solid #ff0073;
+  border-radius: 4px;
+
+  color: #ffffff;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.catalog-selector-manage:hover {
+  background: #d90062;
+
+  border-color: #d90062;
+}
+
+.catalog-selector-manage i {
+  font-size: 16px;
+}
+
+/* =====================================
+   RESPONSIVO
+===================================== */
+
+@media (max-width: 600px) {
+
+  .gm-catalog-manager .p-dialog-header {
+    padding: 16px;
+  }
+
+  .gm-catalog-manager .p-dialog-title {
+    font-size: 16px;
+  }
+
+  .gm-catalog-manager .p-dialog-content {
+    padding: 14px;
+  }
+
+  .catalog-manager-form {
+    padding: 14px;
+  }
+
+  .catalog-manager-form-actions {
+    flex-direction: column;
+  }
+
+  .catalog-manager-form-actions button {
+    width: 100%;
+  }
+
+  .catalog-manager-item {
+    gap: 8px;
+
+    padding: 10px;
+  }
+
+  .catalog-manager-item-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .catalog-manager-item-icon i {
+    font-size: 15px;
+  }
+
+  .catalog-manager-item-info strong {
+    font-size: 13px;
+  }
+
+  .catalog-manager-item-actions {
+    gap: 4px;
+  }
+
+  .catalog-manager-edit,
+  .catalog-manager-delete {
+    width: 32px;
+    height: 36px;
+  }
+
+  .catalog-manager-list {
+    max-height: 260px;
+  }
+
+  .catalog-manager-footer button {
+    width: 100%;
+  }
+
+}

@@ -67,9 +67,9 @@ export default function HeroSection() {
 
         <div className="hero-visual">
 
-          <span className="hero-visual-label">
+         {/*<span className="hero-visual-label">
             EST. {business.established}
-          </span>
+          </span> */}
 
           <img
             src={logo}
@@ -78,9 +78,9 @@ export default function HeroSection() {
             fetchPriority="high"
           />
 
-          <span className="hero-visual-caption">
+          {/*<span className="hero-visual-caption">
             IDENTIDAD SOBRE RUEDAS
-          </span>
+          </span> */}
 
         </div>
 

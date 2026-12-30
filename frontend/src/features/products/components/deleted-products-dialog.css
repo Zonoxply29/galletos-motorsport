@@ -1,0 +1,1028 @@
+/* =====================================
+   MÁSCARA DEL DIÁLOGO
+===================================== */
+
+.gm-deleted-products-mask {
+  background: rgba(0, 0, 0, 0.75);
+
+  backdrop-filter: blur(7px);
+}
+
+/* =====================================
+   DIÁLOGO PRINCIPAL
+===================================== */
+
+.gm-deleted-products-dialog {
+  overflow: hidden;
+
+  max-height: 92dvh;
+
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+
+  background: var(--surface);
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.gm-deleted-products-dialog .p-dialog-header {
+  padding: 20px 24px;
+
+  border-bottom: 1px solid var(--border-color);
+
+  background: var(--surface);
+  color: var(--brand-white);
+}
+
+.gm-deleted-products-dialog .p-dialog-title {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.gm-deleted-products-dialog .p-dialog-content {
+  padding: 24px;
+
+  overflow-y: auto;
+
+  background: var(--surface);
+  color: var(--brand-white);
+
+  scrollbar-width: thin;
+
+  scrollbar-color: var(--brand-pink) var(--surface);
+}
+
+.gm-deleted-products-dialog .p-dialog-header-close {
+  color: var(--text-secondary);
+}
+
+.gm-deleted-products-dialog .p-dialog-header-close:hover {
+  background: var(--surface-secondary);
+
+  color: var(--brand-pink);
+}
+
+/* =====================================
+   CONTENIDO PRINCIPAL
+===================================== */
+
+.deleted-products-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 22px;
+
+  min-width: 0;
+}
+
+/* =====================================
+   INTRODUCCIÓN
+===================================== */
+
+.deleted-products-intro {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+}
+
+.deleted-products-intro-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 54px;
+  height: 54px;
+
+  border: 1px solid rgba(255, 0, 115, 0.3);
+  border-radius: 4px;
+
+  background: rgba(255, 0, 115, 0.08);
+
+  color: var(--brand-pink);
+
+  font-size: 24px;
+}
+
+.deleted-products-intro h2 {
+  margin: 0 0 6px;
+
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.deleted-products-intro p {
+  margin: 0;
+
+  color: var(--text-secondary);
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =====================================
+   INDICADORES
+===================================== */
+
+.deleted-products-metrics {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.deleted-products-metric {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  padding: 16px;
+
+  border: 1px solid var(--border-color);
+  border-bottom: 2px solid var(--brand-pink);
+  border-radius: 4px;
+
+  background: var(--background);
+}
+
+.deleted-products-metric span {
+  color: var(--text-secondary);
+
+  font-size: 12px;
+}
+
+.deleted-products-metric strong {
+  color: var(--brand-pink);
+
+  font-size: 28px;
+  font-weight: 800;
+}
+
+/* =====================================
+   FILTROS
+===================================== */
+
+.deleted-products-filters {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.7fr)
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    auto;
+
+  align-items: end;
+
+  gap: 12px;
+}
+
+.deleted-products-filter {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.deleted-products-filter label {
+  color: var(--text-secondary);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =====================================
+   BUSCADOR
+===================================== */
+
+.deleted-products-search {
+  position: relative;
+
+  min-width: 0;
+}
+
+.deleted-products-search > i {
+  position: absolute;
+
+  top: 50%;
+  left: 12px;
+
+  transform: translateY(-50%);
+
+  color: var(--text-secondary);
+
+  font-size: 14px;
+
+  pointer-events: none;
+}
+
+.deleted-products-search .p-inputtext {
+  width: 100%;
+  min-width: 0;
+
+  height: 42px;
+
+  padding: 10px 12px 10px 36px;
+
+  box-sizing: border-box;
+
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+
+  background: var(--background);
+  color: var(--brand-white);
+
+  font-size: 13px;
+
+  box-shadow: none;
+}
+
+/* =====================================
+   CAMPOS DE FECHA
+===================================== */
+
+.deleted-products-filter input[type='date'] {
+  width: 100%;
+  min-width: 0;
+
+  height: 42px;
+
+  padding: 10px;
+
+  box-sizing: border-box;
+
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+
+  background: var(--background);
+  color: var(--brand-white);
+
+  color-scheme: dark;
+
+  font-family: inherit;
+  font-size: 12px;
+
+  outline: none;
+}
+
+.deleted-products-search .p-inputtext:focus,
+.deleted-products-filter input[type='date']:focus {
+  border-color: var(--brand-pink);
+
+  box-shadow: none;
+}
+
+/* =====================================
+   BOTÓN LIMPIAR FILTROS
+===================================== */
+
+.deleted-products-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  height: 42px;
+
+  padding: 0 14px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+
+  background: transparent;
+  color: var(--text-secondary);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.deleted-products-clear:hover {
+  border-color: var(--brand-pink);
+
+  color: var(--brand-pink);
+}
+
+/* =====================================
+   LISTADO
+===================================== */
+
+.deleted-products-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+.deleted-products-list:empty {
+  display: none;
+}
+
+/* =====================================
+   TARJETA DE PRODUCTO
+===================================== */
+
+.deleted-product-card {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  min-width: 0;
+
+  padding: 18px;
+
+  border: 1px solid var(--border-color);
+  border-left: 3px solid #ef4444;
+  border-radius: 4px;
+
+  background: var(--background);
+}
+
+/* =====================================
+   ENCABEZADO DE TARJETA
+===================================== */
+
+.deleted-product-header {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.deleted-product-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 76px;
+  height: 76px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+
+  background: var(--surface-secondary);
+}
+
+.deleted-product-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+.deleted-product-image > i {
+  color: var(--text-secondary);
+
+  font-size: 26px;
+}
+
+.deleted-product-title {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.deleted-product-title h3 {
+  margin: 0;
+
+  color: var(--brand-white);
+
+  font-size: 16px;
+  font-weight: 800;
+
+  overflow-wrap: anywhere;
+}
+
+.deleted-product-title span {
+  color: var(--text-secondary);
+
+  font-size: 12px;
+
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   ESTADO ELIMINADO
+===================================== */
+
+.deleted-product-status {
+  display: inline-flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 6px;
+
+  padding: 7px 10px;
+
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 4px;
+
+  background: rgba(239, 68, 68, 0.08);
+
+  color: #ef4444;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =====================================
+   DATOS PRINCIPALES
+===================================== */
+
+.deleted-product-data {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 16px;
+
+  padding: 16px 0;
+
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.deleted-product-data > div,
+.deleted-product-details-grid > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.deleted-product-data span,
+.deleted-product-details-grid span,
+.deleted-product-description > span {
+  color: var(--text-secondary);
+
+  font-size: 11px;
+}
+
+.deleted-product-data strong,
+.deleted-product-details-grid strong {
+  color: var(--brand-white);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+}
+
+.deleted-product-data .deleted-product-price {
+  color: var(--brand-pink);
+}
+
+/* =====================================
+   DETALLES ADICIONALES
+===================================== */
+
+.deleted-product-details {
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+
+  padding: 16px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+
+  background: var(--surface);
+}
+
+.deleted-product-details-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.deleted-product-description {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.deleted-product-description p {
+  margin: 0;
+
+  color: var(--brand-white);
+
+  font-size: 13px;
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   GALERÍA DE FOTOGRAFÍAS
+===================================== */
+
+.deleted-product-gallery {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fill, minmax(min(100%, 100px), 1fr));
+
+  gap: 10px;
+}
+
+.deleted-product-gallery img {
+  width: 100%;
+
+  aspect-ratio: 1;
+
+  box-sizing: border-box;
+
+  object-fit: contain;
+
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+
+  background: var(--background);
+}
+
+/* =====================================
+   ACCIONES DEL PRODUCTO
+===================================== */
+
+.deleted-product-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 10px;
+}
+
+.deleted-product-actions button,
+.deleted-products-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 42px;
+  min-width: 0;
+
+  padding: 10px 16px;
+
+  border-radius: 4px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* =====================================
+   BOTÓN VER DETALLES
+===================================== */
+
+.deleted-product-details-button {
+  border: 1px solid var(--brand-sky);
+
+  background: transparent;
+  color: var(--brand-sky);
+}
+
+.deleted-product-details-button:hover {
+  background: var(--brand-sky);
+  color: #101010;
+}
+
+/* =====================================
+   BOTÓN RESTAURAR
+===================================== */
+
+.deleted-product-restore-button {
+  border: 1px solid #22c55e;
+
+  background: transparent;
+  color: #22c55e;
+}
+
+.deleted-product-restore-button:not(:disabled):hover {
+  background: #22c55e;
+  color: #101010;
+}
+
+.deleted-product-restore-button:disabled {
+  opacity: 0.4;
+
+  cursor: not-allowed;
+}
+
+/* =====================================
+   CONFIRMACIÓN DE RESTAURACIÓN
+===================================== */
+
+.deleted-product-confirmation {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  padding: 16px;
+
+  border: 1px solid rgba(239, 180, 23, 0.35);
+  border-radius: 4px;
+
+  background: rgba(239, 180, 23, 0.06);
+}
+
+.deleted-product-confirmation-text {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+}
+
+.deleted-product-confirmation-text > i {
+  flex-shrink: 0;
+
+  color: var(--brand-yellow);
+
+  font-size: 20px;
+}
+
+.deleted-product-confirmation-text strong {
+  color: var(--brand-yellow);
+
+  font-size: 14px;
+}
+
+.deleted-product-confirmation-text p {
+  margin: 8px 0 0;
+
+  color: var(--text-secondary);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.deleted-product-restore-confirm {
+  border: 1px solid #22c55e;
+
+  background: #22c55e;
+  color: #101010;
+}
+
+.deleted-product-restore-confirm:hover {
+  border-color: #4ade80;
+
+  background: #4ade80;
+}
+
+/* =====================================
+   MENSAJES DE ERROR Y ÉXITO
+===================================== */
+
+.deleted-products-error,
+.deleted-products-success {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 14px;
+
+  border-radius: 4px;
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.deleted-products-error {
+  border: 1px solid rgba(239, 68, 68, 0.3);
+
+  background: rgba(239, 68, 68, 0.08);
+  color: #f87171;
+}
+
+.deleted-products-success {
+  border: 1px solid rgba(34, 197, 94, 0.3);
+
+  background: rgba(34, 197, 94, 0.08);
+  color: #4ade80;
+}
+
+/* =====================================
+   HISTORIAL VACÍO
+===================================== */
+
+.deleted-products-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 42px 20px;
+
+  border: 1px dashed var(--border-color);
+  border-radius: 4px;
+
+  text-align: center;
+}
+
+.deleted-products-empty > i {
+  color: var(--text-secondary);
+
+  font-size: 42px;
+}
+
+.deleted-products-empty h3 {
+  margin: 0;
+
+  font-size: 17px;
+}
+
+.deleted-products-empty p {
+  margin: 0;
+
+  color: var(--text-secondary);
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =====================================
+   INFORMACIÓN DEL HISTORIAL
+===================================== */
+
+.deleted-products-notice {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding: 14px;
+
+  border: 1px solid rgba(82, 160, 204, 0.25);
+  border-radius: 4px;
+
+  background: rgba(82, 160, 204, 0.05);
+}
+
+.deleted-products-notice > i {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--brand-sky);
+}
+
+.deleted-products-notice p {
+  margin: 0;
+
+  color: var(--text-secondary);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =====================================
+   PIE DEL DIÁLOGO
+===================================== */
+
+.deleted-products-footer {
+  display: flex;
+  justify-content: flex-end;
+
+  padding-top: 16px;
+
+  border-top: 1px solid var(--border-color);
+}
+
+.deleted-products-close {
+  border: 1px solid var(--border-color);
+
+  background: var(--surface-secondary);
+  color: var(--brand-white);
+}
+
+.deleted-products-close:hover {
+  border-color: var(--brand-pink);
+
+  color: var(--brand-pink);
+}
+
+/* =====================================
+   ACCESIBILIDAD
+===================================== */
+
+.gm-deleted-products-dialog button:focus-visible {
+  outline: 2px solid var(--brand-pink);
+  outline-offset: 3px;
+}
+
+/* =====================================
+   TABLETAS
+===================================== */
+
+@media (max-width: 900px) {
+
+  .deleted-products-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .deleted-products-filters > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .deleted-products-clear {
+    grid-column: 1 / -1;
+  }
+
+  .deleted-product-data {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+/* =====================================
+   DISPOSITIVOS MÓVILES
+===================================== */
+
+@media (max-width: 600px) {
+
+  .gm-deleted-products-dialog {
+    max-height: 94dvh;
+  }
+
+  .gm-deleted-products-dialog .p-dialog-header {
+    padding: 16px;
+  }
+
+  .gm-deleted-products-dialog .p-dialog-title {
+    font-size: 15px;
+  }
+
+  .gm-deleted-products-dialog .p-dialog-content {
+    padding: 14px;
+  }
+
+  .deleted-products-content {
+    gap: 16px;
+  }
+
+  .deleted-products-intro {
+    align-items: flex-start;
+
+    gap: 12px;
+  }
+
+  .deleted-products-intro-icon {
+    width: 42px;
+    height: 42px;
+
+    font-size: 20px;
+  }
+
+  .deleted-products-intro h2 {
+    font-size: 17px;
+  }
+
+  .deleted-products-intro p {
+    font-size: 12px;
+  }
+
+  .deleted-products-metric {
+    padding: 12px;
+  }
+
+  .deleted-products-metric strong {
+    font-size: 24px;
+  }
+
+  .deleted-product-card {
+    padding: 12px;
+
+    gap: 12px;
+  }
+
+  .deleted-product-header {
+    display: grid;
+
+    grid-template-columns: 56px minmax(0, 1fr);
+
+    gap: 10px;
+  }
+
+  .deleted-product-image {
+    width: 56px;
+    height: 56px;
+  }
+
+  .deleted-product-title h3 {
+    font-size: 14px;
+  }
+
+  .deleted-product-status {
+    grid-column: 1 / -1;
+
+    justify-self: start;
+  }
+
+  .deleted-product-data {
+    gap: 14px 10px;
+  }
+
+  .deleted-product-details {
+    padding: 12px;
+  }
+
+  .deleted-product-actions {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+  }
+
+  .deleted-product-actions button {
+    min-height: 44px;
+
+    padding: 10px 8px;
+
+    font-size: 11px;
+
+    overflow-wrap: anywhere;
+  }
+
+  .deleted-product-confirmation {
+    padding: 12px;
+  }
+
+  .deleted-products-close {
+    width: 100%;
+
+    min-height: 44px;
+  }
+
+}
+
+/* =====================================
+   TELÉFONOS PEQUEÑOS
+===================================== */
+
+@media (max-width: 360px) {
+
+  .deleted-products-filters,
+  .deleted-product-details-grid,
+  .deleted-product-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .deleted-product-actions button {
+    font-size: 12px;
+  }
+
+}
+
+/* =====================================
+   MOVIMIENTO REDUCIDO
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .deleted-product-actions button,
+  .deleted-products-close {
+    transition: none;
+  }
+
+}

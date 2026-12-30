@@ -9,7 +9,9 @@
   grid-template-areas:
     "sidebar header"
     "sidebar content";
+
   min-height: 100vh;
+
   background: var(--background);
   color: var(--text-primary);
 }
@@ -20,6 +22,7 @@
 
 .gm-admin-sidebar {
   grid-area: sidebar;
+
   position: sticky;
   top: 0;
 
@@ -32,6 +35,7 @@
   overflow-y: auto;
 
   padding: 24px 16px;
+
   border-right: 1px solid var(--border-color);
 
   background: var(--surface);
@@ -55,6 +59,7 @@
 
 .gm-admin-brand strong {
   color: var(--brand-pink);
+
   font-family: 'Urban Black', var(--font-heading);
   font-size: 30px;
   font-weight: 400;
@@ -62,8 +67,10 @@
 
 .gm-admin-brand span {
   color: var(--brand-white);
+
   font-size: 12px;
   font-weight: 800;
+
   letter-spacing: 4px;
 }
 
@@ -111,7 +118,9 @@
 
 .gm-admin-nav-link.active {
   border-left-color: var(--brand-pink);
+
   background: rgba(255, 0, 115, 0.12);
+
   color: var(--brand-pink);
 }
 
@@ -121,6 +130,7 @@
 
 .gm-admin-header {
   grid-area: header;
+
   position: sticky;
   top: 0;
   z-index: 10;
@@ -144,6 +154,7 @@
   gap: 12px;
 
   color: var(--brand-white);
+
   font-size: 17px;
   font-weight: 800;
 }
@@ -164,6 +175,7 @@
   border: 1px solid var(--brand-pink);
 
   background: transparent;
+
   color: var(--brand-pink);
 
   font-size: 13px;
@@ -176,6 +188,7 @@
 
 .gm-admin-public-link:hover {
   background: var(--brand-pink);
+
   color: var(--brand-black);
 }
 
@@ -185,6 +198,7 @@
 
 .gm-admin-content {
   grid-area: content;
+
   min-width: 0;
   padding: 32px;
 
@@ -211,6 +225,7 @@
   padding: 22px 8px 0;
 
   color: var(--text-secondary);
+
   font-size: 12px;
 }
 
@@ -224,11 +239,13 @@
 
 .gm-admin-menu-toggle {
   display: none;
+
   align-items: center;
   justify-content: center;
 
   width: 40px;
   height: 40px;
+
   flex-shrink: 0;
 
   border: 1px solid var(--border-color);
@@ -255,7 +272,7 @@
 }
 
 /* =====================================
-   DISEÑO RESPONSIVO
+   RESPONSIVO DEL PANEL ADMINISTRATIVO
 ===================================== */
 
 @media (max-width: 900px) {
@@ -263,6 +280,7 @@
   .gm-admin {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto 1fr;
+
     grid-template-areas:
       "header"
       "sidebar"
@@ -271,8 +289,11 @@
 
   .gm-admin-sidebar {
     position: static;
+
     display: none;
+
     height: auto;
+
     border-right: 0;
     border-bottom: 1px solid var(--border-color);
   }
@@ -313,6 +334,7 @@
   .gm-admin-public-link {
     gap: 6px;
     padding: 8px;
+
     font-size: 11px;
   }
 
@@ -321,10 +343,576 @@
   }
 }
 
+/* =====================================
+   PRODUCTOS E INVENTARIO
+===================================== */
+
+.gm-admin .inventory-edit-label {
+  display: none;
+}
+
+.gm-admin .inventory-results {
+  flex-wrap: wrap;
+}
+
+.gm-admin .stock-control-item,
+.gm-admin .stock-control-filters {
+  min-width: 0;
+}
+
+.gm-admin .stock-control-filters {
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(0, 1fr);
+}
+
+/* =====================================
+   TABLETAS Y PANTALLAS MEDIANAS
+===================================== */
+
+@media (max-width: 1360px) {
+
+  /* CONTENEDOR DE PRODUCTOS */
+
+  .gm-admin .inventory-table-panel {
+    background: transparent;
+    border: 0;
+  }
+
+  .gm-admin .inventory-table .p-datatable-wrapper {
+    overflow: visible;
+  }
+
+  .gm-admin .inventory-table .p-datatable-table {
+    display: block;
+
+    width: 100%;
+    min-width: 0 !important;
+  }
+
+  /* REORGANIZAR LA TABLA */
+
+  .gm-admin .inventory-table .p-datatable-thead,
+  .gm-admin .inventory-table .p-datatable-tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .gm-admin .inventory-table .p-datatable-tbody {
+    display: grid;
+
+    grid-template-columns:
+      repeat(
+        auto-fit,
+        minmax(min(100%, 300px), 1fr)
+      );
+
+    gap: 12px;
+  }
+
+  /* CONTROLES DE ORDENAMIENTO */
+
+  .gm-admin .inventory-table .p-datatable-thead > tr {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .gm-admin .inventory-table
+  .p-datatable-thead > tr > th.p-sortable-column {
+    display: flex !important;
+
+    flex: 1 1 120px;
+
+    min-width: 0;
+    min-height: 44px;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px;
+
+    border: 1px solid var(--border-color);
+  }
+
+  /* TARJETAS DE PRODUCTOS */
+
+  .gm-admin .inventory-table .p-datatable-tbody > tr {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 0;
+
+    margin-bottom: 0;
+
+    align-content: start;
+
+    padding: 14px;
+
+    border: 1px solid var(--border-color);
+
+    background: var(--surface);
+  }
+
+  .gm-admin .inventory-table
+  .p-datatable-tbody > tr > td {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-width: 0;
+    width: 100%;
+
+    padding: 12px 8px;
+
+    border: 0;
+
+    overflow-wrap: anywhere;
+  }
+
+  /* ETIQUETAS DE INFORMACIÓN */
+
+  .gm-admin .inventory-table
+  .p-datatable-tbody > tr > td > .p-column-title {
+    display: block;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    color: var(--text-secondary);
+  }
+
+  /* PRODUCTO Y ACCIONES A ANCHO COMPLETO */
+
+  .gm-admin .inventory-table
+  .p-datatable-tbody > tr > td:first-child,
+
+  .gm-admin .inventory-table
+  .p-datatable-tbody > tr > td:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .gm-admin .inventory-table
+  .p-datatable-tbody > tr > td:first-child {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 14px;
+  }
+
+  .gm-admin .inventory-table
+  .p-datatable-tbody > tr > td:last-child {
+    border-top: 1px solid var(--border-color);
+    padding-top: 14px;
+  }
+
+  .gm-admin .inventory-table
+  .p-datatable-tbody > tr > td:first-child > .p-column-title,
+
+  .gm-admin .inventory-table
+  .p-datatable-tbody > tr > td:last-child > .p-column-title {
+    display: none;
+  }
+
+  /* INFORMACIÓN DEL PRODUCTO */
+
+  .gm-admin .inventory-product {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .gm-admin .inventory-product > div:not(.inventory-no-image) {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+  }
+
+  .gm-admin .inventory-price,
+  .gm-admin .inventory-table .p-tag {
+    white-space: normal;
+  }
+
+  .gm-admin .inventory-table .p-tag {
+    max-width: 100%;
+  }
+
+  /* BOTÓN EDITAR RESPONSIVO */
+
+  .gm-admin .inventory-edit-button {
+    width: 100%;
+
+    min-height: 44px;
+    height: auto;
+
+    padding: 10px;
+
+    gap: 8px;
+
+    font-weight: 700;
+  }
+
+  .gm-admin .inventory-edit-label {
+    display: inline;
+  }
+
+  /* PRODUCTOS NO ENCONTRADOS */
+
+  .gm-admin .inventory-table
+  .p-datatable-tbody > tr.p-datatable-emptymessage {
+    display: block;
+
+    grid-column: 1 / -1;
+  }
+
+  .gm-admin .inventory-table
+  .p-datatable-tbody > tr.p-datatable-emptymessage > td {
+    border: 0;
+    text-align: center;
+  }
+
+  /* INDICADORES DEL INVENTARIO */
+
+  .gm-admin .stock-control-metrics {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  /* TARJETAS DEL INVENTARIO */
+
+  .gm-admin .stock-control-list {
+    display: grid;
+
+    grid-template-columns:
+      repeat(
+        auto-fit,
+        minmax(min(100%, 300px), 1fr)
+      );
+
+    gap: 12px;
+  }
+
+  .gm-admin .stock-control-item {
+    grid-template-columns:
+      minmax(0, 1fr) auto;
+
+    gap: 12px;
+  }
+
+  .gm-admin .stock-control-product {
+    grid-column: 1 / -1;
+
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .gm-admin .stock-control-quantity {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .gm-admin .stock-control-item .p-tag {
+    grid-column: 2;
+    grid-row: 2;
+
+    justify-self: end;
+  }
+
+  .gm-admin .stock-control-link {
+    grid-column: 1 / -1;
+
+    justify-self: stretch;
+
+    min-height: 44px;
+  }
+}
+
+/* =====================================
+   TELÉFONOS MÓVILES
+===================================== */
+
+@media (max-width: 600px) {
+
+  .gm-admin .inventory-page {
+    gap: 16px;
+  }
+
+  .gm-admin .inventory-header {
+    gap: 12px;
+  }
+
+  /* FILTROS VERTICALES */
+
+  .gm-admin .inventory-filters,
+  .gm-admin .stock-control-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gm-admin .inventory-filters,
+  .gm-admin .stock-control-panel {
+    padding: 12px;
+  }
+
+  /* EVITAR ZOOM AUTOMÁTICO EN iOS */
+
+  .gm-admin .inventory-filter .p-inputtext,
+  .gm-admin .inventory-filter .p-dropdown-label {
+    font-size: 16px;
+  }
+
+  /* TARJETAS */
+
+  .gm-admin .inventory-table .p-datatable-tbody > tr {
+    padding: 10px;
+  }
+
+  /* PAGINACIÓN RESPONSIVA */
+
+  .gm-admin .inventory-table .p-paginator {
+    padding: 10px 4px;
+
+    gap: 4px;
+  }
+
+  .gm-admin .inventory-table
+  .p-paginator .p-paginator-pages {
+    display: flex;
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    max-width: 100%;
+  }
+
+  .gm-admin .inventory-table
+  .p-paginator .p-paginator-page,
+
+  .gm-admin .inventory-table
+  .p-paginator .p-paginator-element {
+    min-width: 36px;
+    height: 40px;
+
+    margin: 0;
+  }
+
+  .gm-admin .inventory-table
+  .p-paginator .p-paginator-current {
+    flex-basis: 100%;
+
+    text-align: center;
+  }
+
+  /* INDICADORES DE INVENTARIO */
+
+  .gm-admin .stock-control-metrics {
+    gap: 10px;
+  }
+
+  .gm-admin .stock-control-metric {
+    padding: 12px;
+
+    gap: 8px;
+
+    overflow-wrap: anywhere;
+  }
+
+  .gm-admin .stock-control-metric strong {
+    font-size: 25px;
+  }
+
+  .gm-admin .stock-control-item {
+    padding: 12px;
+  }
+
+  .gm-admin .stock-control-photo {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* =====================================
+   TELÉFONOS PEQUEÑOS
+===================================== */
+
+@media (max-width: 360px) {
+
+  .gm-admin .gm-admin-header {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .gm-admin .gm-admin-header-title {
+    gap: 8px;
+
+    min-width: 0;
+  }
+
+  .gm-admin .gm-admin-public-link {
+    flex-shrink: 0;
+  }
+
+  .gm-admin .gm-admin-content {
+    padding: 12px;
+  }
+}
+
+/* =====================================
+   MOVIMIENTO REDUCIDO
+===================================== */
+
 @media (prefers-reduced-motion: reduce) {
 
   .gm-admin-nav-link,
   .gm-admin-public-link {
     transition: none;
   }
+}
+
+/* =====================================
+   ACCIONES ADMINISTRATIVAS DE PRODUCTOS
+===================================== */
+
+.gm-admin .inventory-product-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+}
+
+.gm-admin .inventory-product-actions
+.inventory-edit-button,
+
+.gm-admin .inventory-product-actions
+.inventory-delete-button {
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+}
+
+.gm-admin .inventory-delete-label {
+  display: none;
+}
+
+/* =====================================
+   ACCIONES RESPONSIVAS
+   TABLETAS Y PANTALLAS MEDIANAS
+===================================== */
+
+@media (max-width: 1360px) {
+
+  .gm-admin .inventory-product-actions {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    width: 100%;
+  }
+
+  /* BOTONES DE ACCIÓN */
+
+  .gm-admin .inventory-product-actions
+  .inventory-edit-button,
+
+  .gm-admin .inventory-product-actions
+  .inventory-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: 44px;
+    height: auto;
+
+    padding: 10px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-align: center;
+  }
+
+  /* ICONOS */
+
+  .gm-admin .inventory-product-actions i {
+    flex-shrink: 0;
+
+    font-size: 14px;
+  }
+
+  /* ETIQUETAS */
+
+  .gm-admin .inventory-product-actions
+  .inventory-edit-label,
+
+  .gm-admin .inventory-product-actions
+  .inventory-delete-label {
+    display: inline;
+
+    min-width: 0;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+}
+
+/* =====================================
+   TELÉFONOS MÓVILES
+===================================== */
+
+@media (max-width: 600px) {
+
+  .gm-admin .inventory-product-actions {
+    gap: 8px;
+  }
+
+  .gm-admin .inventory-product-actions
+  .inventory-edit-button,
+
+  .gm-admin .inventory-product-actions
+  .inventory-delete-button {
+    min-height: 44px;
+
+    padding: 10px 6px;
+
+    gap: 6px;
+
+    font-size: 11px;
+  }
+
+}
+
+/* =====================================
+   TELÉFONOS PEQUEÑOS
+===================================== */
+
+@media (max-width: 360px) {
+
+  .gm-admin .inventory-product-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gm-admin .inventory-product-actions
+  .inventory-edit-button,
+
+  .gm-admin .inventory-product-actions
+  .inventory-delete-button {
+    font-size: 12px;
+  }
+
 }
